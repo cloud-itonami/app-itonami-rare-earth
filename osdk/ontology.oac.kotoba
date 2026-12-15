@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-rare-earth
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.rareearthcoverage.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-rare-earth")
+  (:iri-base "https://itonami.cloud/ns/rare-earth-coverage#")
+
+  (class :rare-earth-coverage/MineralActor
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/entityId)
+    (:required [:rare-earth-coverage/entityId :rare-earth-coverage/displayName :rare-earth-coverage/didIdentifier :rare-earth-coverage/registrationTimestamp :rare-earth-coverage/isActive :rare-earth-coverage/regionId])
+    (:invariant "A MineralActor must have a unique didIdentifier and cannot be re-registered with the same DID.")
+    (:meaning "governs the identity and lifecycle of a registered mineral actor"))
+
+  (class :rare-earth-coverage/CoverageRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/coverageId)
+    (:required [:rare-earth-coverage/coverageId :rare-earth-coverage/mineralType :rare-earth-coverage/coveragePercentage :rare-earth-coverage/measurementTimestamp :rare-earth-coverage/isVerified :rare-earth-coverage/entityId :rare-earth-coverage/regionId])
+    (:invariant "A CoverageRecord with isVerified=false must have a measurementTimestamp within the last 90 days.")
+    (:meaning "ensures coverage records maintain data integrity and verification state"))
+
+  (class :rare-earth-coverage/DidRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/registryEntryId)
+    (:required [:rare-earth-coverage/registryEntryId :rare-earth-coverage/didValue :rare-earth-coverage/linkedActorId :rare-earth-coverage/verificationStatus :rare-earth-coverage/lastUpdated :rare-earth-coverage/entityId])
+    (:invariant "Every DidRegistryEntry must reference an existing MineralActor via linkedActorId.")
+    (:meaning "maintains referential integrity between DID entries and mineral actors"))
+
+  (class :rare-earth-coverage/RareEarthRegion
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/regionId)
+    (:required [:rare-earth-coverage/regionId :rare-earth-coverage/regionName :rare-earth-coverage/latitude :rare-earth-coverage/longitude :rare-earth-coverage/monitoringActive])
+    (:invariant "A RareEarthRegion with monitoringActive=true must have at least one associated MineralActor.")
+    (:meaning "controls the monitoring state and geographic scope of rare-earth regions"))
+
+  (class :rare-earth-coverage/CoverageAlert
+    (:extends [:kotoba/Resource])
+    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:primary-key :rare-earth-coverage/alertId)
+    (:required [:rare-earth-coverage/alertId :rare-earth-coverage/severityLevel :rare-earth-coverage/triggerTimestamp :rare-earth-coverage/isAcknowledged :rare-earth-coverage/messageContent :rare-earth-coverage/coverageId])
+    (:invariant "A CoverageAlert with isAcknowledged=true must have been triggered within the last 30 days.")
+    (:meaning "enforces the lifecycle and resolution rules for coverage alerts"))
+
+  (relation :rare-earth-coverage/actorHasCoverageRecord
+    (:from :rare-earth-coverage/MineralActor)
+    (:to :rare-earth-coverage/CoverageRecord)
+    (:foreign-key :rare-earth-coverage/entityId))
+
+  (relation :rare-earth-coverage/actorHasDidEntry
+    (:from :rare-earth-coverage/MineralActor)
+    (:to :rare-earth-coverage/DidRegistryEntry)
+    (:foreign-key :rare-earth-coverage/entityId))
+
+  (relation :rare-earth-coverage/regionContainsActor
+    (:from :rare-earth-coverage/RareEarthRegion)
+    (:to :rare-earth-coverage/MineralActor)
+    (:foreign-key :rare-earth-coverage/regionId))
+
+  (relation :rare-earth-coverage/coverageRecordTriggeredAlert
+    (:from :rare-earth-coverage/CoverageRecord)
+    (:to :rare-earth-coverage/CoverageAlert)
+    (:foreign-key :rare-earth-coverage/coverageId))
+
+  (relation :rare-earth-coverage/regionHasCoverageData
+    (:from :rare-earth-coverage/RareEarthRegion)
+    (:to :rare-earth-coverage/CoverageRecord)
+    (:foreign-key :rare-earth-coverage/regionId))
+
+  (action :rare-earth-coverage/register-mineral-actor
+    (:target :rare-earth-coverage/MineralActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new mineral actor with a DID identifier in the rare-earth registry."))
+
+  (action :rare-earth-coverage/update-coverage-measurement
+    (:target :rare-earth-coverage/CoverageRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the coverage percentage and timestamp for an existing coverage record."))
+
+  (action :rare-earth-coverage/verify-did-registry-entry
+    (:target :rare-earth-coverage/DidRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a DID registry entry as verified after independent validation."))
+
+  (action :rare-earth-coverage/acknowledge-coverage-alert
+    (:target :rare-earth-coverage/CoverageAlert)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Acknowledges an active coverage alert and records the acknowledgment timestamp."))
+
+  (action :rare-earth-coverage/deactivate-mineral-actor
+    (:target :rare-earth-coverage/MineralActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the isActive flag to false for a mineral actor, removing them from active registry listings."))
+
+)
