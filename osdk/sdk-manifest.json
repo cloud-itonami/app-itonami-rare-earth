@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-rare-earth-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiRareEarth",
+  "ontologySha256": "c9c6b6a13745680a0ced5c82da0d555db6752382d87bce9622df884c7180dbee",
+  "ontologyMetadataSha256": "4ff75918af6ed9825351137bdffaea1bbbde0fcc883cd045dfd02097d2979da1",
+  "sdkTreeSha256": "f206a35b85fb5d7996e1bfdf0b700216588ddbd0e0eda40a1544ff9b24fe6cea",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e51498ca442e1850164bd2259a8b0b2dbabe552f7d5182c18f0a7b3da9bd63f5"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "db34dff241f54486817e646eabd3ebede98f20cc41626f6f5c863d632017dce7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ba0096e933ed8dcf64a642da3f2d63f626b2aa525df787adc25b44bf0af99f7f"
+    },
+    {
+      "path": "sdk/ontology/actions/acknowledgeCoverageAlert.ts",
+      "sha256": "e13db2100050f0d6d89793b17e071b43f3068d6705f16eeb6ce062e6a9946cee"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateMineralActor.ts",
+      "sha256": "604eab5fe497378887aa137e7a017d28f7ba87db764c49ace8767d7fcb875531"
+    },
+    {
+      "path": "sdk/ontology/actions/registerMineralActor.ts",
+      "sha256": "e6ec4b0715c94b120ed03a59f1211955d3c842ec9715573ceee240e388bde842"
+    },
+    {
+      "path": "sdk/ontology/actions/updateCoverageMeasurement.ts",
+      "sha256": "cb1b4c95145d849438a2383871f326083dd14f2adde3ff0499dfaa2271ac335b"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyDidRegistryEntry.ts",
+      "sha256": "e6701a6d88bb56ecb420fbebc1f7c2dd92f63bc78746c4dc6f0a0ba41537e408"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e05a4b452a9f050cd07d00d1bd14d1402a820fcbb1d4d31a52afab9d1e1e795e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3ff55695335aeeecc398a66087a68ce15f858f8d043e7f8b54c603e5997471b8"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageAlert.ts",
+      "sha256": "8a4d2b557b3e8b532315c9d404d56261e30fb5f3426aa8d4a6ea6fd0595738eb"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageRecord.ts",
+      "sha256": "7c86b1584aa76913a4b367cf7fac187dc50c267c01f9fc08905f8f209d09fd47"
+    },
+    {
+      "path": "sdk/ontology/objects/DidRegistryEntry.ts",
+      "sha256": "5b349b93094a951366d86dbd44f6c860bca2bef6099cdd67b60e18e1572cc649"
+    },
+    {
+      "path": "sdk/ontology/objects/MineralActor.ts",
+      "sha256": "a01b8f50ecbff00137778446df408adb302466753b5bdb0aafd68f3b45c24c16"
+    },
+    {
+      "path": "sdk/ontology/objects/RareEarthRegion.ts",
+      "sha256": "3866011198d6a509da5b958734aee9958babba8f3ed39db83302b8ab3d8158fd"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
