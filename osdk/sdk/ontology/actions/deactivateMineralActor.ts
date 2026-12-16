@@ -11,23 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateMineralActor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actorName: {
+      displayName: 'ActorName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    actorType: {
+      displayName: 'ActorType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    didIdentifier: {
-      displayName: 'DidIdentifier';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    displayName: {
-      displayName: 'DisplayName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,8 +65,8 @@ export namespace deactivateMineralActor {
       nullable: true;
       type: 'boolean';
     };
-    regionId: {
-      displayName: 'RegionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -70,6 +76,12 @@ export namespace deactivateMineralActor {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +98,16 @@ export namespace deactivateMineralActor {
   };
 
   /**
-   * Sets the isActive flag to false for a mineral actor, removing them from active registry listings.
+   * Sets the isActive flag to false, removing the actor from active supply-chain monitoring.
    */
   export interface Params {
+    readonly actorName: ActionParam.PrimitiveType<'string'>;
+
+    readonly actorType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly didIdentifier: ActionParam.PrimitiveType<'string'>;
-
-    readonly displayName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +119,11 @@ export namespace deactivateMineralActor {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly regionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace deactivateMineralActor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets the isActive flag to false for a mineral actor, removing them from active registry listings.
+     * Sets the isActive flag to false, removing the actor from active supply-chain monitoring.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateMineralActor.Params,
@@ -132,29 +148,31 @@ export namespace deactivateMineralActor {
 }
 
 /**
- * Sets the isActive flag to false for a mineral actor, removing them from active registry listings.
+ * Sets the isActive flag to false, removing the actor from active supply-chain monitoring.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} actorName
+ * @param {ActionParam.PrimitiveType<"string">} actorType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} didIdentifier
- * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} [regionId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateMineralActor extends ActionDefinition<deactivateMineralActor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateMineralActor';
-    description: 'Sets the isActive flag to false for a mineral actor, removing them from active registry listings.';
+    description: 'Sets the isActive flag to false, removing the actor from active supply-chain monitoring.';
     displayName: 'Deactivate Mineral Actor';
     modifiedEntities: {
       MineralActor: {

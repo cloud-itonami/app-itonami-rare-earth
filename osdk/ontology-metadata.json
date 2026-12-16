@@ -2,7 +2,7 @@
   "actionTypes": {
     "acknowledge-coverage-alert": {
       "apiName": "acknowledge-coverage-alert",
-      "description": "Acknowledges an active coverage alert and records the acknowledgment timestamp.",
+      "description": "Marks a coverage alert as acknowledged by the responsible operator.",
       "displayName": "Acknowledge Coverage Alert",
       "operations": [
         {
@@ -18,6 +18,33 @@
           "description": "",
           "displayName": "AlertId",
           "required": true,
+          "typeClasses": []
+        },
+        "alertSeverity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AlertSeverity",
+          "required": true,
+          "typeClasses": []
+        },
+        "alertTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AlertTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "coverageId": {
@@ -115,33 +142,33 @@
           },
           "description": "",
           "displayName": "IsAcknowledged",
-          "required": true,
-          "typeClasses": []
-        },
-        "messageContent": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MessageContent",
           "required": false,
           "typeClasses": []
         },
-        "severityLevel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SeverityLevel",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "triggerTimestamp": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TriggerTimestamp",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "thresholdValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ThresholdValue",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "deactivate-mineral-actor": {
       "apiName": "deactivate-mineral-actor",
-      "description": "Sets the isActive flag to false for a mineral actor, removing them from active registry listings.",
+      "description": "Sets the isActive flag to false, removing the actor from active supply-chain monitoring.",
       "displayName": "Deactivate Mineral Actor",
       "operations": [
         {
@@ -178,30 +205,39 @@
         }
       ],
       "parameters": {
+        "actorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "actorType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorType",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "didIdentifier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DidIdentifier",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -294,12 +330,12 @@
           "required": false,
           "typeClasses": []
         },
-        "regionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -310,6 +346,15 @@
           "description": "",
           "displayName": "RegistrationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +381,7 @@
     },
     "register-mineral-actor": {
       "apiName": "register-mineral-actor",
-      "description": "Registers a new mineral actor with a DID identifier in the rare-earth registry.",
+      "description": "Registers a new mineral actor with a DID identity and assigns it to a rare-earth region.",
       "displayName": "Register Mineral Actor",
       "operations": [
         {
@@ -345,30 +390,39 @@
         }
       ],
       "parameters": {
+        "actorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "actorType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActorType",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "didIdentifier": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DidIdentifier",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -461,12 +515,12 @@
           "required": false,
           "typeClasses": []
         },
-        "regionId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -477,6 +531,15 @@
           "description": "",
           "displayName": "RegistrationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +566,7 @@
     },
     "update-coverage-measurement": {
       "apiName": "update-coverage-measurement",
-      "description": "Updates the coverage percentage and timestamp for an existing coverage record.",
+      "description": "Records a new coverage measurement value for a region-actor pair with instrument metadata.",
       "displayName": "Update Coverage Measurement",
       "operations": [
         {
@@ -512,21 +575,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "coverageId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "CoverageId",
-          "required": true,
-          "typeClasses": []
-        },
-        "coveragePercentage": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CoveragePercentage",
           "required": true,
           "typeClasses": []
         },
@@ -546,15 +609,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -619,6 +673,15 @@
             }
           }
         },
+        "instrumentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InstrumentId",
+          "required": true,
+          "typeClasses": []
+        },
         "isVerified": {
           "dataType": {
             "type": "boolean"
@@ -637,13 +700,22 @@
           "required": true,
           "typeClasses": []
         },
-        "mineralType": {
+        "measurementValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MeasurementValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MineralType",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "regionId": {
@@ -652,6 +724,15 @@
           },
           "description": "",
           "displayName": "RegionId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -679,7 +760,7 @@
     },
     "verify-did-registry-entry": {
       "apiName": "verify-did-registry-entry",
-      "description": "Marks a DID registry entry as verified after independent validation.",
+      "description": "Runs cryptographic verification on a DID registry entry and updates the isVerified status.",
       "displayName": "Verify DID Registry Entry",
       "operations": [
         {
@@ -688,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -786,22 +876,31 @@
             }
           }
         },
-        "lastUpdated": {
+        "isVerified": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "IsVerified",
           "required": false,
           "typeClasses": []
         },
-        "linkedActorId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LinkedActorId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "regionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegionId",
+          "required": false,
           "typeClasses": []
         },
         "registryEntryId": {
@@ -811,6 +910,24 @@
           "description": "",
           "displayName": "RegistryEntryId",
           "required": true,
+          "typeClasses": []
+        },
+        "registryTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistryTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -831,12 +948,12 @@
           "required": true,
           "typeClasses": []
         },
-        "verificationStatus": {
+        "verificationMethod": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VerificationStatus",
+          "displayName": "VerificationMethod",
           "required": true,
           "typeClasses": []
         }
@@ -847,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-rare-earth under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageAlert": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,11 +1075,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "coverageRecord",
+          "apiName": "sourceRecord",
           "cardinality": "ONE",
-          "displayName": "coverageRecord",
+          "displayName": "sourceRecord",
           "foreignKeyPropertyApiName": "coverageId",
-          "linkTypeRid": "ri.CoverageRecord.coverage-record-triggered-alert.CoverageAlert",
+          "linkTypeRid": "ri.CoverageRecord.coverage-record-alert.CoverageAlert",
           "objectTypeApiName": "CoverageRecord",
           "status": "ACTIVE"
         }
@@ -979,7 +1088,7 @@
         "aliases": [],
         "apiName": "CoverageAlert",
         "datasources": [],
-        "description": "An alert triggered when coverage data falls below a defined threshold or anomaly is detected.",
+        "description": "An alert raised when coverage measurements fall below or exceed defined thresholds.",
         "displayName": "Coverage Alert",
         "icon": {
           "color": "#2D72D2",
@@ -995,6 +1104,42 @@
             },
             "displayName": "AlertId",
             "rid": "ri.CoverageAlert.alertId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "alertSeverity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AlertSeverity",
+            "rid": "ri.CoverageAlert.alertSeverity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "alertTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AlertTimestamp",
+            "rid": "ri.CoverageAlert.alertTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageAlert.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1073,36 +1218,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "messageContent": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MessageContent",
-            "rid": "ri.CoverageAlert.messageContent",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageAlert.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityLevel": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeverityLevel",
-            "rid": "ri.CoverageAlert.severityLevel",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageAlert.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "triggerTimestamp": {
+          "thresholdValue": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "TriggerTimestamp",
-            "rid": "ri.CoverageAlert.triggerTimestamp",
+            "displayName": "ThresholdValue",
+            "rid": "ri.CoverageAlert.thresholdValue",
             "status": {
               "type": "active"
             },
@@ -1143,7 +1288,7 @@
     "CoverageRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1152,29 +1297,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "actor",
+          "apiName": "parentRegion",
           "cardinality": "ONE",
-          "displayName": "actor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MineralActor.actor-has-coverage-record.CoverageRecord",
-          "objectTypeApiName": "MineralActor",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "alerts",
-          "cardinality": "MANY",
-          "displayName": "alerts",
-          "linkTypeRid": "ri.CoverageRecord.coverage-record-triggered-alert.CoverageAlert",
-          "objectTypeApiName": "CoverageAlert",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "region",
-          "cardinality": "ONE",
-          "displayName": "region",
+          "displayName": "parentRegion",
           "foreignKeyPropertyApiName": "regionId",
-          "linkTypeRid": "ri.RareEarthRegion.region-has-coverage-data.CoverageRecord",
+          "linkTypeRid": "ri.RareEarthRegion.region-coverage-record.CoverageRecord",
           "objectTypeApiName": "RareEarthRegion",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "triggeredAlerts",
+          "cardinality": "MANY",
+          "displayName": "triggeredAlerts",
+          "linkTypeRid": "ri.CoverageRecord.coverage-record-alert.CoverageAlert",
+          "objectTypeApiName": "CoverageAlert",
           "status": "ACTIVE"
         }
       ],
@@ -1182,7 +1318,7 @@
         "aliases": [],
         "apiName": "CoverageRecord",
         "datasources": [],
-        "description": "A record of rare-earth mineral coverage data associated with a specific actor or region.",
+        "description": "A point-in-time measurement of rare-earth mineral coverage for a specific region and actor.",
         "displayName": "Coverage Record",
         "icon": {
           "color": "#2D72D2",
@@ -1192,24 +1328,24 @@
         "pluralDisplayName": "",
         "primaryKey": "coverageId",
         "properties": {
-          "coverageId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CoverageId",
-            "rid": "ri.CoverageRecord.coverageId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coveragePercentage": {
+          "coverageId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CoveragePercentage",
-            "rid": "ri.CoverageRecord.coveragePercentage",
+            "displayName": "CoverageId",
+            "rid": "ri.CoverageRecord.coverageId",
             "status": {
               "type": "active"
             },
@@ -1240,18 +1376,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.CoverageRecord.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1270,6 +1394,18 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.CoverageRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "instrumentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InstrumentId",
+            "rid": "ri.CoverageRecord.instrumentId",
             "status": {
               "type": "active"
             },
@@ -1300,12 +1436,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mineralType": {
+          "measurementValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MeasurementValue",
+            "rid": "ri.CoverageRecord.measurementValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MineralType",
-            "rid": "ri.CoverageRecord.mineralType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1318,6 +1466,18 @@
             },
             "displayName": "RegionId",
             "rid": "ri.CoverageRecord.regionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1358,7 +1518,7 @@
     "DidRegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1367,12 +1527,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "actor",
+          "apiName": "registeredActor",
           "cardinality": "ONE",
-          "displayName": "actor",
+          "displayName": "registeredActor",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MineralActor.actor-has-did-entry.DidRegistryEntry",
+          "linkTypeRid": "ri.MineralActor.actor-did-registry.DidRegistryEntry",
           "objectTypeApiName": "MineralActor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "parentRegion",
+          "cardinality": "ONE",
+          "displayName": "parentRegion",
+          "foreignKeyPropertyApiName": "regionId",
+          "linkTypeRid": "ri.RareEarthRegion.region-did-registry.DidRegistryEntry",
+          "objectTypeApiName": "RareEarthRegion",
           "status": "ACTIVE"
         }
       ],
@@ -1380,7 +1549,7 @@
         "aliases": [],
         "apiName": "DidRegistryEntry",
         "datasources": [],
-        "description": "An entry in the decentralized identifier registry mapping DIDs to mineral actors.",
+        "description": "An entry in the Decentralized Identifier registry used for mineral actor identity verification.",
         "displayName": "DID Registry Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1390,6 +1559,18 @@
         "pluralDisplayName": "",
         "primaryKey": "registryEntryId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DidRegistryEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1462,24 +1643,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "isVerified": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.DidRegistryEntry.lastUpdated",
+            "displayName": "IsVerified",
+            "rid": "ri.DidRegistryEntry.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "linkedActorId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LinkedActorId",
-            "rid": "ri.DidRegistryEntry.linkedActorId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DidRegistryEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegionId",
+            "rid": "ri.DidRegistryEntry.regionId",
             "status": {
               "type": "active"
             },
@@ -1492,6 +1685,30 @@
             },
             "displayName": "RegistryEntryId",
             "rid": "ri.DidRegistryEntry.registryEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registryTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistryTimestamp",
+            "rid": "ri.DidRegistryEntry.registryTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DidRegistryEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1522,12 +1739,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verificationStatus": {
+          "verificationMethod": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VerificationStatus",
-            "rid": "ri.DidRegistryEntry.verificationStatus",
+            "displayName": "VerificationMethod",
+            "rid": "ri.DidRegistryEntry.verificationMethod",
             "status": {
               "type": "active"
             },
@@ -1544,7 +1761,7 @@
     "MineralActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1553,28 +1770,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "coverageRecords",
+          "apiName": "regionAssignments",
           "cardinality": "MANY",
-          "displayName": "coverageRecords",
-          "linkTypeRid": "ri.MineralActor.actor-has-coverage-record.CoverageRecord",
-          "objectTypeApiName": "CoverageRecord",
+          "displayName": "regionAssignments",
+          "linkTypeRid": "ri.MineralActor.actor-region-assignment.RareEarthRegion",
+          "objectTypeApiName": "RareEarthRegion",
           "status": "ACTIVE"
         },
         {
           "apiName": "didEntries",
           "cardinality": "MANY",
           "displayName": "didEntries",
-          "linkTypeRid": "ri.MineralActor.actor-has-did-entry.DidRegistryEntry",
+          "linkTypeRid": "ri.MineralActor.actor-did-registry.DidRegistryEntry",
           "objectTypeApiName": "DidRegistryEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "region",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "region",
-          "foreignKeyPropertyApiName": "regionId",
-          "linkTypeRid": "ri.RareEarthRegion.region-contains-actor.MineralActor",
-          "objectTypeApiName": "RareEarthRegion",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.rare-earth-coverage-to-repository-anchor.MineralActor",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.rare-earth-coverage-to-canonical-parent.MineralActor",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1582,7 +1808,7 @@
         "aliases": [],
         "apiName": "MineralActor",
         "datasources": [],
-        "description": "An entity (person, org, or DID) registered in the rare-earth mineral actor registry.",
+        "description": "A registered DID-bearing entity that participates in rare-earth supply-chain coverage tracking.",
         "displayName": "Mineral Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1592,36 +1818,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "actorName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorName",
+            "rid": "ri.MineralActor.actorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "actorType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActorType",
+            "rid": "ri.MineralActor.actorType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MineralActor.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.MineralActor.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "didIdentifier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DidIdentifier",
-            "rid": "ri.MineralActor.didIdentifier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "displayName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisplayName",
-            "rid": "ri.MineralActor.displayName",
             "status": {
               "type": "active"
             },
@@ -1688,12 +1926,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionId",
-            "rid": "ri.MineralActor.regionId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MineralActor.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1706,6 +1944,18 @@
             },
             "displayName": "RegistrationTimestamp",
             "rid": "ri.MineralActor.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MineralActor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1746,7 +1996,7 @@
     "RareEarthRegion": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1755,10 +2005,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "actors",
-          "cardinality": "MANY",
-          "displayName": "actors",
-          "linkTypeRid": "ri.RareEarthRegion.region-contains-actor.MineralActor",
+          "apiName": "assignedActors",
+          "cardinality": "ONE",
+          "displayName": "assignedActors",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MineralActor.actor-region-assignment.RareEarthRegion",
           "objectTypeApiName": "MineralActor",
           "status": "ACTIVE"
         },
@@ -1766,8 +2017,16 @@
           "apiName": "coverageRecords",
           "cardinality": "MANY",
           "displayName": "coverageRecords",
-          "linkTypeRid": "ri.RareEarthRegion.region-has-coverage-data.CoverageRecord",
+          "linkTypeRid": "ri.RareEarthRegion.region-coverage-record.CoverageRecord",
           "objectTypeApiName": "CoverageRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "regionDidEntries",
+          "cardinality": "MANY",
+          "displayName": "regionDidEntries",
+          "linkTypeRid": "ri.RareEarthRegion.region-did-registry.DidRegistryEntry",
+          "objectTypeApiName": "DidRegistryEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1775,7 +2034,7 @@
         "aliases": [],
         "apiName": "RareEarthRegion",
         "datasources": [],
-        "description": "A geographic region tracked for rare-earth mineral coverage and activity.",
+        "description": "A geographic region designated for rare-earth mineral coverage monitoring.",
         "displayName": "Rare Earth Region",
         "icon": {
           "color": "#2D72D2",
@@ -1785,6 +2044,18 @@
         "pluralDisplayName": "",
         "primaryKey": "regionId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RareEarthRegion.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1803,6 +2074,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.RareEarthRegion.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.RareEarthRegion.entityId",
             "status": {
               "type": "active"
             },
@@ -1857,12 +2140,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "monitoringActive": {
+          "mineralConcentration": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MineralConcentration",
+            "rid": "ri.RareEarthRegion.mineralConcentration",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "monitoringEnabled": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "MonitoringActive",
-            "rid": "ri.RareEarthRegion.monitoringActive",
+            "displayName": "MonitoringEnabled",
+            "rid": "ri.RareEarthRegion.monitoringEnabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RareEarthRegion.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1887,6 +2194,18 @@
             },
             "displayName": "RegionName",
             "rid": "ri.RareEarthRegion.regionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RareEarthRegion.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1923,54 +2242,176 @@
         "titleProperty": "regionId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "rareEarthCoverageGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "rareEarthCoverageGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.rare-earth-coverage-to-repository-anchor.MineralActor",
+          "objectTypeApiName": "MineralActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "rareEarthCoverageDomainItems",
+          "cardinality": "MANY",
+          "displayName": "rareEarthCoverageDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.rare-earth-coverage-to-canonical-parent.MineralActor",
+          "objectTypeApiName": "MineralActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiRareEarth",
-    "description": "Ontology for tracking rare-earth mineral actors, coverage data, and DID registry entries across the rare-earth-ui appview.",
-    "displayName": "Rare Earth Coverage Registry",
+    "description": "Governed ontology for rare-earth mineral actor DID registration, coverage measurement, and alerting across the Itonami appview platform.",
+    "displayName": "Rare Earth Coverage Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-rare-earth-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

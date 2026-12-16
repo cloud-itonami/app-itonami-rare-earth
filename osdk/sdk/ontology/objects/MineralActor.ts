@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoverageRecord } from './CoverageRecord.js';
-import type { DidRegistryEntry } from './DidRegistryEntry.js';
 import type { RareEarthRegion } from './RareEarthRegion.js';
+import type { DidRegistryEntry } from './DidRegistryEntry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,44 +20,53 @@ import type {
 
 export namespace MineralActor {
   export type PropertyKeys =
+    | 'actorName'
+    | 'actorType'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'didIdentifier'
-    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'regionId'
+    | 'ontologyVerificationState'
     | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coverageRecords: CoverageRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly didEntries: DidRegistryEntry.ObjectSet;
-    readonly region: $SingleLinkAccessor<RareEarthRegion>;
+    readonly regionAssignments: RareEarthRegion.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ActorName'
+     */
+    readonly actorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActorType'
+     */
+    readonly actorType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DidIdentifier'
-     */
-    readonly didIdentifier: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisplayName'
-     */
-    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +100,21 @@ export namespace MineralActor {
     /**
      *   property status: active
      *
-     *   display name: 'RegionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegistrationTimestamp'
      */
     readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +157,7 @@ export interface MineralActor extends $ObjectTypeDefinition {
     strictProps: MineralActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MineralActor';
-    description: 'An entity (person, org, or DID) registered in the rare-earth mineral actor registry.';
+    description: 'A registered DID-bearing entity that participates in rare-earth supply-chain coverage tracking.';
     displayName: 'Mineral Actor';
     icon: {
       type: 'blueprint';
@@ -150,15 +166,16 @@ export interface MineralActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coverageRecords: $ObjectMetadata.Link<CoverageRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       didEntries: $ObjectMetadata.Link<DidRegistryEntry, true>;
-      region: $ObjectMetadata.Link<RareEarthRegion, false>;
+      regionAssignments: $ObjectMetadata.Link<RareEarthRegion, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,21 +184,27 @@ export interface MineralActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActorName'
+       */
+      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorType'
+       */
+      actorType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DidIdentifier'
-       */
-      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisplayName'
-       */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +238,21 @@ export interface MineralActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegionId'
+       *   display name: 'OntologyVerificationState'
        */
-      regionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegistrationTimestamp'
        */
       registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

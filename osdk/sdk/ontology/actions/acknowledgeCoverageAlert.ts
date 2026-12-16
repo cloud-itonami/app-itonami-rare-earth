@@ -17,6 +17,24 @@ export namespace acknowledgeCoverageAlert {
       nullable: false;
       type: 'string';
     };
+    alertSeverity: {
+      displayName: 'AlertSeverity';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    alertTimestamp: {
+      displayName: 'AlertTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     coverageId: {
       displayName: 'CoverageId';
       multiplicity: false;
@@ -50,26 +68,26 @@ export namespace acknowledgeCoverageAlert {
     isAcknowledged: {
       displayName: 'IsAcknowledged';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    messageContent: {
-      displayName: 'MessageContent';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    severityLevel: {
-      displayName: 'SeverityLevel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    triggerTimestamp: {
-      displayName: 'TriggerTimestamp';
+    thresholdValue: {
+      displayName: 'ThresholdValue';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,16 @@ export namespace acknowledgeCoverageAlert {
   };
 
   /**
-   * Acknowledges an active coverage alert and records the acknowledgment timestamp.
+   * Marks a coverage alert as acknowledged by the responsible operator.
    */
   export interface Params {
     readonly alertId: ActionParam.PrimitiveType<'string'>;
+
+    readonly alertSeverity: ActionParam.PrimitiveType<'string'>;
+
+    readonly alertTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly coverageId?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -101,13 +125,13 @@ export namespace acknowledgeCoverageAlert {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAcknowledged: ActionParam.PrimitiveType<'boolean'>;
+    readonly isAcknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly messageContent?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly severityLevel: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly triggerTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly thresholdValue: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace acknowledgeCoverageAlert {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Acknowledges an active coverage alert and records the acknowledgment timestamp.
+     * Marks a coverage alert as acknowledged by the responsible operator.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: acknowledgeCoverageAlert.Params,
@@ -132,29 +156,32 @@ export namespace acknowledgeCoverageAlert {
 }
 
 /**
- * Acknowledges an active coverage alert and records the acknowledgment timestamp.
+ * Marks a coverage alert as acknowledged by the responsible operator.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} alertId
+ * @param {ActionParam.PrimitiveType<"string">} alertSeverity
+ * @param {ActionParam.PrimitiveType<"timestamp">} alertTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [coverageId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isAcknowledged
- * @param {ActionParam.PrimitiveType<"string">} [messageContent]
- * @param {ActionParam.PrimitiveType<"string">} severityLevel
- * @param {ActionParam.PrimitiveType<"timestamp">} triggerTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isAcknowledged]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} thresholdValue
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface acknowledgeCoverageAlert extends ActionDefinition<acknowledgeCoverageAlert.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'acknowledgeCoverageAlert';
-    description: 'Acknowledges an active coverage alert and records the acknowledgment timestamp.';
+    description: 'Marks a coverage alert as acknowledged by the responsible operator.';
     displayName: 'Acknowledge Coverage Alert';
     modifiedEntities: {
       CoverageAlert: {

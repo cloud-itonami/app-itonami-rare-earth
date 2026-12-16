@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MineralActor } from './MineralActor.js';
 import type { CoverageRecord } from './CoverageRecord.js';
+import type { DidRegistryEntry } from './DidRegistryEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +19,36 @@ import type {
 
 export namespace RareEarthRegion {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'latitude'
     | 'longitude'
-    | 'monitoringActive'
+    | 'mineralConcentration'
+    | 'monitoringEnabled'
+    | 'ontologyVerificationState'
     | 'regionId'
     | 'regionName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actors: MineralActor.ObjectSet;
+    readonly assignedActors: $SingleLinkAccessor<MineralActor>;
     readonly coverageRecords: CoverageRecord.ObjectSet;
+    readonly regionDidEntries: DidRegistryEntry.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,6 +61,12 @@ export namespace RareEarthRegion {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +94,21 @@ export namespace RareEarthRegion {
     /**
      *   property status: active
      *
-     *   display name: 'MonitoringActive'
+     *   display name: 'MineralConcentration'
      */
-    readonly monitoringActive: $PropType['boolean'] | undefined;
+    readonly mineralConcentration: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MonitoringEnabled'
+     */
+    readonly monitoringEnabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,6 +121,12 @@ export namespace RareEarthRegion {
      *   display name: 'RegionName'
      */
     readonly regionName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +169,7 @@ export interface RareEarthRegion extends $ObjectTypeDefinition {
     strictProps: RareEarthRegion.StrictProps;
     requiredProps: 'regionId';
     apiName: 'RareEarthRegion';
-    description: 'A geographic region tracked for rare-earth mineral coverage and activity.';
+    description: 'A geographic region designated for rare-earth mineral coverage monitoring.';
     displayName: 'Rare Earth Region';
     icon: {
       type: 'blueprint';
@@ -141,19 +178,26 @@ export interface RareEarthRegion extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actors: $ObjectMetadata.Link<MineralActor, true>;
+      assignedActors: $ObjectMetadata.Link<MineralActor, false>;
       coverageRecords: $ObjectMetadata.Link<CoverageRecord, true>;
+      regionDidEntries: $ObjectMetadata.Link<DidRegistryEntry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'regionId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,6 +210,12 @@ export interface RareEarthRegion extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +243,21 @@ export interface RareEarthRegion extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MonitoringActive'
+       *   display name: 'MineralConcentration'
        */
-      monitoringActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mineralConcentration: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MonitoringEnabled'
+       */
+      monitoringEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +270,12 @@ export interface RareEarthRegion extends $ObjectTypeDefinition {
        *   display name: 'RegionName'
        */
       regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

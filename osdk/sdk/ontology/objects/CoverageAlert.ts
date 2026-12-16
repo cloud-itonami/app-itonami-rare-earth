@@ -18,20 +18,23 @@ import type {
 export namespace CoverageAlert {
   export type PropertyKeys =
     | 'alertId'
+    | 'alertSeverity'
+    | 'alertTimestamp'
+    | 'canonicalTargetId'
     | 'coverageId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isAcknowledged'
-    | 'messageContent'
-    | 'severityLevel'
-    | 'triggerTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'thresholdValue'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coverageRecord: $SingleLinkAccessor<CoverageRecord>;
+    readonly sourceRecord: $SingleLinkAccessor<CoverageRecord>;
   }
 
   export interface Props {
@@ -41,6 +44,24 @@ export namespace CoverageAlert {
      *   display name: 'AlertId'
      */
     readonly alertId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'AlertSeverity'
+     */
+    readonly alertSeverity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AlertTimestamp'
+     */
+    readonly alertTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +101,21 @@ export namespace CoverageAlert {
     /**
      *   property status: active
      *
-     *   display name: 'MessageContent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly messageContent: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriggerTimestamp'
+     *   display name: 'ThresholdValue'
      */
-    readonly triggerTimestamp: $PropType['timestamp'] | undefined;
+    readonly thresholdValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface CoverageAlert extends $ObjectTypeDefinition {
     strictProps: CoverageAlert.StrictProps;
     requiredProps: 'alertId';
     apiName: 'CoverageAlert';
-    description: 'An alert triggered when coverage data falls below a defined threshold or anomaly is detected.';
+    description: 'An alert raised when coverage measurements fall below or exceed defined thresholds.';
     displayName: 'Coverage Alert';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface CoverageAlert extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coverageRecord: $ObjectMetadata.Link<CoverageRecord, false>;
+      sourceRecord: $ObjectMetadata.Link<CoverageRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'alertId';
@@ -164,6 +185,24 @@ export interface CoverageAlert extends $ObjectTypeDefinition {
        *   display name: 'AlertId'
        */
       alertId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AlertSeverity'
+       */
+      alertSeverity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AlertTimestamp'
+       */
+      alertTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +242,21 @@ export interface CoverageAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MessageContent'
+       *   display name: 'OntologyVerificationState'
        */
-      messageContent: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriggerTimestamp'
+       *   display name: 'ThresholdValue'
        */
-      triggerTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      thresholdValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

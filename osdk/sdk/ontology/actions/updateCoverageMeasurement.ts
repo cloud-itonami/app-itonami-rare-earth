@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateCoverageMeasurement {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     coverageId: {
       displayName: 'CoverageId';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    coveragePercentage: {
-      displayName: 'CoveragePercentage';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,12 +35,6 @@ export namespace updateCoverageMeasurement {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -49,6 +43,12 @@ export namespace updateCoverageMeasurement {
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    instrumentId: {
+      displayName: 'InstrumentId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -65,14 +65,26 @@ export namespace updateCoverageMeasurement {
       nullable: false;
       type: 'timestamp';
     };
-    mineralType: {
-      displayName: 'MineralType';
+    measurementValue: {
+      displayName: 'MeasurementValue';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     regionId: {
       displayName: 'RegionId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +104,34 @@ export namespace updateCoverageMeasurement {
   };
 
   /**
-   * Updates the coverage percentage and timestamp for an existing coverage record.
+   * Records a new coverage measurement value for a region-actor pair with instrument metadata.
    */
   export interface Params {
-    readonly coverageId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly coveragePercentage: ActionParam.PrimitiveType<'double'>;
+    readonly coverageId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly instrumentId: ActionParam.PrimitiveType<'string'>;
 
     readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly measurementTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly mineralType: ActionParam.PrimitiveType<'string'>;
+    readonly measurementValue: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly regionId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace updateCoverageMeasurement {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the coverage percentage and timestamp for an existing coverage record.
+     * Records a new coverage measurement value for a region-actor pair with instrument metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateCoverageMeasurement.Params,
@@ -140,30 +156,32 @@ export namespace updateCoverageMeasurement {
 }
 
 /**
- * Updates the coverage percentage and timestamp for an existing coverage record.
+ * Records a new coverage measurement value for a region-actor pair with instrument metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} coverageId
- * @param {ActionParam.PrimitiveType<"double">} coveragePercentage
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} instrumentId
  * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
  * @param {ActionParam.PrimitiveType<"timestamp">} measurementTimestamp
- * @param {ActionParam.PrimitiveType<"string">} mineralType
+ * @param {ActionParam.PrimitiveType<"double">} measurementValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} [regionId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateCoverageMeasurement extends ActionDefinition<updateCoverageMeasurement.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateCoverageMeasurement';
-    description: 'Updates the coverage percentage and timestamp for an existing coverage record.';
+    description: 'Records a new coverage measurement value for a region-actor pair with instrument metadata.';
     displayName: 'Update Coverage Measurement';
     modifiedEntities: {
       CoverageRecord: {
