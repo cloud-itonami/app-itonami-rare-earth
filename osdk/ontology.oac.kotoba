@@ -6,103 +6,122 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-rare-earth")
   (:iri-base "https://itonami.cloud/ns/rare-earth-coverage#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :rare-earth-coverage/MineralActor
     (:extends [:kotoba/Resource])
-    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :rare-earth-coverage/entityId)
-    (:required [:rare-earth-coverage/entityId :rare-earth-coverage/displayName :rare-earth-coverage/didIdentifier :rare-earth-coverage/registrationTimestamp :rare-earth-coverage/isActive :rare-earth-coverage/regionId])
-    (:invariant "A MineralActor must have a unique didIdentifier and cannot be re-registered with the same DID.")
-    (:meaning "governs the identity and lifecycle of a registered mineral actor"))
-
-  (class :rare-earth-coverage/CoverageRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
-    (:primary-key :rare-earth-coverage/coverageId)
-    (:required [:rare-earth-coverage/coverageId :rare-earth-coverage/mineralType :rare-earth-coverage/coveragePercentage :rare-earth-coverage/measurementTimestamp :rare-earth-coverage/isVerified :rare-earth-coverage/entityId :rare-earth-coverage/regionId])
-    (:invariant "A CoverageRecord with isVerified=false must have a measurementTimestamp within the last 90 days.")
-    (:meaning "ensures coverage records maintain data integrity and verification state"))
-
-  (class :rare-earth-coverage/DidRegistryEntry
-    (:extends [:kotoba/Resource])
-    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
-    (:primary-key :rare-earth-coverage/registryEntryId)
-    (:required [:rare-earth-coverage/registryEntryId :rare-earth-coverage/didValue :rare-earth-coverage/linkedActorId :rare-earth-coverage/verificationStatus :rare-earth-coverage/lastUpdated :rare-earth-coverage/entityId])
-    (:invariant "Every DidRegistryEntry must reference an existing MineralActor via linkedActorId.")
-    (:meaning "maintains referential integrity between DID entries and mineral actors"))
+    (:required [:rare-earth-coverage/entityId :rare-earth-coverage/actorName :rare-earth-coverage/actorType :rare-earth-coverage/registrationTimestamp :rare-earth-coverage/isActive])
+    (:invariant "A MineralActor must have exactly one active DidRegistryEntry with isVerified=true before becoming isActive=true.")
+    (:meaning "governs"))
 
   (class :rare-earth-coverage/RareEarthRegion
     (:extends [:kotoba/Resource])
-    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :rare-earth-coverage/regionId)
-    (:required [:rare-earth-coverage/regionId :rare-earth-coverage/regionName :rare-earth-coverage/latitude :rare-earth-coverage/longitude :rare-earth-coverage/monitoringActive])
-    (:invariant "A RareEarthRegion with monitoringActive=true must have at least one associated MineralActor.")
-    (:meaning "controls the monitoring state and geographic scope of rare-earth regions"))
+    (:required [:rare-earth-coverage/regionId :rare-earth-coverage/regionName :rare-earth-coverage/latitude :rare-earth-coverage/longitude :rare-earth-coverage/mineralConcentration :rare-earth-coverage/monitoringEnabled :rare-earth-coverage/entityId])
+    (:invariant "A CoverageAlert is only created when a CoverageRecord measurementValue deviates from thresholdValue by more than the configured tolerance.")
+    (:meaning "monitors"))
+
+  (class :rare-earth-coverage/CoverageRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rare-earth-coverage/coverageId)
+    (:required [:rare-earth-coverage/coverageId :rare-earth-coverage/measurementValue :rare-earth-coverage/measurementTimestamp :rare-earth-coverage/instrumentId :rare-earth-coverage/isVerified :rare-earth-coverage/regionId])
+    (:invariant "A RareEarthRegion with monitoringEnabled=false must not produce CoverageAlerts; egressPermitted on linked CoverageAlerts must be false.")
+    (:meaning "enforces"))
 
   (class :rare-earth-coverage/CoverageAlert
     (:extends [:kotoba/Resource])
-    (:implements [:rare-earth-coverage/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :rare-earth-coverage/alertId)
-    (:required [:rare-earth-coverage/alertId :rare-earth-coverage/severityLevel :rare-earth-coverage/triggerTimestamp :rare-earth-coverage/isAcknowledged :rare-earth-coverage/messageContent :rare-earth-coverage/coverageId])
-    (:invariant "A CoverageAlert with isAcknowledged=true must have been triggered within the last 30 days.")
-    (:meaning "enforces the lifecycle and resolution rules for coverage alerts"))
+    (:required [:rare-earth-coverage/alertId :rare-earth-coverage/alertSeverity :rare-earth-coverage/alertTimestamp :rare-earth-coverage/thresholdValue :rare-earth-coverage/isAcknowledged :rare-earth-coverage/coverageId])
+    (:invariant "A DidRegistryEntry cannot transition to isVerified=true without a matching validationDigest on the linked MineralActor.")
+    (:meaning "validates"))
 
-  (relation :rare-earth-coverage/actorHasCoverageRecord
+  (class :rare-earth-coverage/DidRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rare-earth-coverage/registryEntryId)
+    (:required [:rare-earth-coverage/registryEntryId :rare-earth-coverage/didValue :rare-earth-coverage/verificationMethod :rare-earth-coverage/registryTimestamp :rare-earth-coverage/isVerified :rare-earth-coverage/entityId :rare-earth-coverage/regionId])
+    (:invariant "CoverageRecord executionMode must be VALIDATE_AND_EXECUTE before isVerified can be set to true.")
+    (:meaning "governs"))
+
+  (relation :rare-earth-coverage/actorRegionAssignment
     (:from :rare-earth-coverage/MineralActor)
-    (:to :rare-earth-coverage/CoverageRecord)
+    (:to :rare-earth-coverage/RareEarthRegion)
     (:foreign-key :rare-earth-coverage/entityId))
 
-  (relation :rare-earth-coverage/actorHasDidEntry
-    (:from :rare-earth-coverage/MineralActor)
-    (:to :rare-earth-coverage/DidRegistryEntry)
-    (:foreign-key :rare-earth-coverage/entityId))
-
-  (relation :rare-earth-coverage/regionContainsActor
+  (relation :rare-earth-coverage/regionCoverageRecord
     (:from :rare-earth-coverage/RareEarthRegion)
-    (:to :rare-earth-coverage/MineralActor)
+    (:to :rare-earth-coverage/CoverageRecord)
     (:foreign-key :rare-earth-coverage/regionId))
 
-  (relation :rare-earth-coverage/coverageRecordTriggeredAlert
+  (relation :rare-earth-coverage/coverageRecordAlert
     (:from :rare-earth-coverage/CoverageRecord)
     (:to :rare-earth-coverage/CoverageAlert)
     (:foreign-key :rare-earth-coverage/coverageId))
 
-  (relation :rare-earth-coverage/regionHasCoverageData
+  (relation :rare-earth-coverage/actorDidRegistry
+    (:from :rare-earth-coverage/MineralActor)
+    (:to :rare-earth-coverage/DidRegistryEntry)
+    (:foreign-key :rare-earth-coverage/entityId))
+
+  (relation :rare-earth-coverage/regionDidRegistry
     (:from :rare-earth-coverage/RareEarthRegion)
-    (:to :rare-earth-coverage/CoverageRecord)
+    (:to :rare-earth-coverage/DidRegistryEntry)
     (:foreign-key :rare-earth-coverage/regionId))
+
+  (cross-relation :rare-earth-coverage/rareEarthCoverageToRepositoryAnchor
+    (:from :rare-earth-coverage/MineralActor)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :rare-earth-coverage/repositoryAnchorId))
+
+  (cross-relation :rare-earth-coverage/rareEarthCoverageToCanonicalParent
+    (:from :rare-earth-coverage/MineralActor)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :rare-earth-coverage/canonicalTargetId))
 
   (action :rare-earth-coverage/register-mineral-actor
     (:target :rare-earth-coverage/MineralActor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new mineral actor with a DID identifier in the rare-earth registry."))
-
-  (action :rare-earth-coverage/update-coverage-measurement
-    (:target :rare-earth-coverage/CoverageRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Updates the coverage percentage and timestamp for an existing coverage record."))
-
-  (action :rare-earth-coverage/verify-did-registry-entry
-    (:target :rare-earth-coverage/DidRegistryEntry)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a DID registry entry as verified after independent validation."))
-
-  (action :rare-earth-coverage/acknowledge-coverage-alert
-    (:target :rare-earth-coverage/CoverageAlert)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Acknowledges an active coverage alert and records the acknowledgment timestamp."))
+    (:meaning "Registers a new mineral actor with a DID identity and assigns it to a rare-earth region."))
 
   (action :rare-earth-coverage/deactivate-mineral-actor
     (:target :rare-earth-coverage/MineralActor)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets the isActive flag to false for a mineral actor, removing them from active registry listings."))
+    (:meaning "Sets the isActive flag to false, removing the actor from active supply-chain monitoring."))
+
+  (action :rare-earth-coverage/update-coverage-measurement
+    (:target :rare-earth-coverage/CoverageRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new coverage measurement value for a region-actor pair with instrument metadata."))
+
+  (action :rare-earth-coverage/acknowledge-coverage-alert
+    (:target :rare-earth-coverage/CoverageAlert)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a coverage alert as acknowledged by the responsible operator."))
+
+  (action :rare-earth-coverage/verify-did-registry-entry
+    (:target :rare-earth-coverage/DidRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs cryptographic verification on a DID registry entry and updates the isVerified status."))
 
 )

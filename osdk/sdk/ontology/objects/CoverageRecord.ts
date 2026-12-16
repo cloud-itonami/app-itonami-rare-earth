@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MineralActor } from './MineralActor.js';
-import type { CoverageAlert } from './CoverageAlert.js';
 import type { RareEarthRegion } from './RareEarthRegion.js';
+import type { CoverageAlert } from './CoverageAlert.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,39 +18,40 @@ import type {
 
 export namespace CoverageRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'coverageId'
-    | 'coveragePercentage'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'instrumentId'
     | 'isVerified'
     | 'measurementTimestamp'
-    | 'mineralType'
+    | 'measurementValue'
+    | 'ontologyVerificationState'
     | 'regionId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly actor: $SingleLinkAccessor<MineralActor>;
-    readonly alerts: CoverageAlert.ObjectSet;
-    readonly region: $SingleLinkAccessor<RareEarthRegion>;
+    readonly parentRegion: $SingleLinkAccessor<RareEarthRegion>;
+    readonly triggeredAlerts: CoverageAlert.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoveragePercentage'
+     *   display name: 'CoverageId'
      */
-    readonly coveragePercentage: $PropType['double'] | undefined;
+    readonly coverageId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,12 +67,6 @@ export namespace CoverageRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,6 +76,12 @@ export namespace CoverageRecord {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InstrumentId'
+     */
+    readonly instrumentId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +97,27 @@ export namespace CoverageRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MineralType'
+     *   display name: 'MeasurementValue'
      */
-    readonly mineralType: $PropType['string'] | undefined;
+    readonly measurementValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegionId'
      */
     readonly regionId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +160,7 @@ export interface CoverageRecord extends $ObjectTypeDefinition {
     strictProps: CoverageRecord.StrictProps;
     requiredProps: 'coverageId';
     apiName: 'CoverageRecord';
-    description: 'A record of rare-earth mineral coverage data associated with a specific actor or region.';
+    description: 'A point-in-time measurement of rare-earth mineral coverage for a specific region and actor.';
     displayName: 'Coverage Record';
     icon: {
       type: 'blueprint';
@@ -157,15 +169,14 @@ export interface CoverageRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actor: $ObjectMetadata.Link<MineralActor, false>;
-      alerts: $ObjectMetadata.Link<CoverageAlert, true>;
-      region: $ObjectMetadata.Link<RareEarthRegion, false>;
+      parentRegion: $ObjectMetadata.Link<RareEarthRegion, false>;
+      triggeredAlerts: $ObjectMetadata.Link<CoverageAlert, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'coverageId';
@@ -174,15 +185,15 @@ export interface CoverageRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageId'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoveragePercentage'
+       *   display name: 'CoverageId'
        */
-      coveragePercentage: $PropertyDef<'double', 'nullable', 'single'>;
+      coverageId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,12 +209,6 @@ export interface CoverageRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,6 +218,12 @@ export interface CoverageRecord extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InstrumentId'
+       */
+      instrumentId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +239,27 @@ export interface CoverageRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MineralType'
+       *   display name: 'MeasurementValue'
        */
-      mineralType: $PropertyDef<'string', 'nullable', 'single'>;
+      measurementValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegionId'
        */
       regionId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

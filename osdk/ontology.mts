@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-rare-earth under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,70 +128,23 @@ export const objMineralActor = defineObject({
   apiName: "MineralActor",
   displayName: "Mineral Actor",
   pluralDisplayName: "Mineral Actors",
-  description: "An entity (person, org, or DID) registered in the rare-earth mineral actor registry.",
+  description: "A registered DID-bearing entity that participates in rare-earth supply-chain coverage tracking.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    displayName: str(),
-    didIdentifier: str(),
+    actorName: str(),
+    actorType: str(),
     registrationTimestamp: ts(),
     isActive: bool(),
-    regionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCoverageRecord = defineObject({
-  apiName: "CoverageRecord",
-  displayName: "Coverage Record",
-  pluralDisplayName: "Coverage Records",
-  description: "A record of rare-earth mineral coverage data associated with a specific actor or region.",
-  primaryKeyPropertyApiName: "coverageId",
-  titlePropertyApiName: "coverageId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    coverageId: str(),
-    mineralType: str(),
-    coveragePercentage: dbl(),
-    measurementTimestamp: ts(),
-    isVerified: bool(),
-    entityId: str(),
-    regionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objDidRegistryEntry = defineObject({
-  apiName: "DidRegistryEntry",
-  displayName: "DID Registry Entry",
-  pluralDisplayName: "DID Registry Entrys",
-  description: "An entry in the decentralized identifier registry mapping DIDs to mineral actors.",
-  primaryKeyPropertyApiName: "registryEntryId",
-  titlePropertyApiName: "registryEntryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    registryEntryId: str(),
-    didValue: str(),
-    linkedActorId: str(),
-    verificationStatus: str(),
-    lastUpdated: ts(),
-    entityId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,7 +154,7 @@ export const objRareEarthRegion = defineObject({
   apiName: "RareEarthRegion",
   displayName: "Rare Earth Region",
   pluralDisplayName: "Rare Earth Regions",
-  description: "A geographic region tracked for rare-earth mineral coverage and activity.",
+  description: "A geographic region designated for rare-earth mineral coverage monitoring.",
   primaryKeyPropertyApiName: "regionId",
   titlePropertyApiName: "regionId",
   implementsInterfaces: interfaceMapping,
@@ -166,11 +163,43 @@ export const objRareEarthRegion = defineObject({
     regionName: str(),
     latitude: dbl(),
     longitude: dbl(),
-    monitoringActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    mineralConcentration: dbl(),
+    monitoringEnabled: bool(),
+    entityId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCoverageRecord = defineObject({
+  apiName: "CoverageRecord",
+  displayName: "Coverage Record",
+  pluralDisplayName: "Coverage Records",
+  description: "A point-in-time measurement of rare-earth mineral coverage for a specific region and actor.",
+  primaryKeyPropertyApiName: "coverageId",
+  titlePropertyApiName: "coverageId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    coverageId: str(),
+    measurementValue: dbl(),
+    measurementTimestamp: ts(),
+    instrumentId: str(),
+    isVerified: bool(),
+    regionId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,30 +209,84 @@ export const objCoverageAlert = defineObject({
   apiName: "CoverageAlert",
   displayName: "Coverage Alert",
   pluralDisplayName: "Coverage Alerts",
-  description: "An alert triggered when coverage data falls below a defined threshold or anomaly is detected.",
+  description: "An alert raised when coverage measurements fall below or exceed defined thresholds.",
   primaryKeyPropertyApiName: "alertId",
   titlePropertyApiName: "alertId",
   implementsInterfaces: interfaceMapping,
   properties: {
     alertId: str(),
-    severityLevel: str(),
-    triggerTimestamp: ts(),
+    alertSeverity: str(),
+    alertTimestamp: ts(),
+    thresholdValue: dbl(),
     isAcknowledged: bool(),
-    messageContent: str(),
     coverageId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkActorHasCoverageRecord = defineLink({
-  apiName: "actorHasCoverageRecord",
+export const objDidRegistryEntry = defineObject({
+  apiName: "DidRegistryEntry",
+  displayName: "DID Registry Entry",
+  pluralDisplayName: "DID Registry Entrys",
+  description: "An entry in the Decentralized Identifier registry used for mineral actor identity verification.",
+  primaryKeyPropertyApiName: "registryEntryId",
+  titlePropertyApiName: "registryEntryId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    registryEntryId: str(),
+    didValue: str(),
+    verificationMethod: str(),
+    registryTimestamp: ts(),
+    isVerified: bool(),
+    entityId: str(),
+    regionId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkActorRegionAssignment = defineLink({
+  apiName: "actorRegionAssignment",
   one: {
     object: objMineralActor,
+    metadata: {
+      apiName: "regionAssignments",
+      displayName: "regionAssignments",
+      pluralDisplayName: "regionAssignments",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRareEarthRegion,
+    metadata: {
+      apiName: "assignedActors",
+      displayName: "assignedActors",
+      pluralDisplayName: "assignedActors",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkRegionCoverageRecord = defineLink({
+  apiName: "regionCoverageRecord",
+  one: {
+    object: objRareEarthRegion,
     metadata: {
       apiName: "coverageRecords",
       displayName: "coverageRecords",
@@ -214,17 +297,40 @@ export const linkActorHasCoverageRecord = defineLink({
   toMany: {
     object: objCoverageRecord,
     metadata: {
-      apiName: "actor",
-      displayName: "actor",
-      pluralDisplayName: "actor",
+      apiName: "parentRegion",
+      displayName: "parentRegion",
+      pluralDisplayName: "parentRegion",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "regionId",
 });
 
-export const linkActorHasDidEntry = defineLink({
-  apiName: "actorHasDidEntry",
+export const linkCoverageRecordAlert = defineLink({
+  apiName: "coverageRecordAlert",
+  one: {
+    object: objCoverageRecord,
+    metadata: {
+      apiName: "triggeredAlerts",
+      displayName: "triggeredAlerts",
+      pluralDisplayName: "triggeredAlerts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCoverageAlert,
+    metadata: {
+      apiName: "sourceRecord",
+      displayName: "sourceRecord",
+      pluralDisplayName: "sourceRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "coverageId",
+});
+
+export const linkActorDidRegistry = defineLink({
+  apiName: "actorDidRegistry",
   one: {
     object: objMineralActor,
     metadata: {
@@ -237,94 +343,113 @@ export const linkActorHasDidEntry = defineLink({
   toMany: {
     object: objDidRegistryEntry,
     metadata: {
-      apiName: "actor",
-      displayName: "actor",
-      pluralDisplayName: "actor",
+      apiName: "registeredActor",
+      displayName: "registeredActor",
+      pluralDisplayName: "registeredActor",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegionContainsActor = defineLink({
-  apiName: "regionContainsActor",
+export const linkRegionDidRegistry = defineLink({
+  apiName: "regionDidRegistry",
   one: {
     object: objRareEarthRegion,
     metadata: {
-      apiName: "actors",
-      displayName: "actors",
-      pluralDisplayName: "actors",
+      apiName: "regionDidEntries",
+      displayName: "regionDidEntries",
+      pluralDisplayName: "regionDidEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDidRegistryEntry,
+    metadata: {
+      apiName: "parentRegion",
+      displayName: "parentRegion",
+      pluralDisplayName: "parentRegion",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "regionId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "rareEarthCoverageToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "rareEarthCoverageGovernedRecords",
+      displayName: "rareEarthCoverageGovernedRecords",
+      pluralDisplayName: "rareEarthCoverageGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMineralActor,
     metadata: {
-      apiName: "region",
-      displayName: "region",
-      pluralDisplayName: "region",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "regionId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkCoverageRecordTriggeredAlert = defineLink({
-  apiName: "coverageRecordTriggeredAlert",
+export const linkToCanonicalParent = defineLink({
+  apiName: "rareEarthCoverageToCanonicalParent",
   one: {
-    object: objCoverageRecord,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "alerts",
-      displayName: "alerts",
-      pluralDisplayName: "alerts",
+      apiName: "rareEarthCoverageDomainItems",
+      displayName: "rareEarthCoverageDomainItems",
+      pluralDisplayName: "rareEarthCoverageDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCoverageAlert,
+    object: objMineralActor,
     metadata: {
-      apiName: "coverageRecord",
-      displayName: "coverageRecord",
-      pluralDisplayName: "coverageRecord",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "coverageId",
-});
-
-export const linkRegionHasCoverageData = defineLink({
-  apiName: "regionHasCoverageData",
-  one: {
-    object: objRareEarthRegion,
-    metadata: {
-      apiName: "coverageRecords",
-      displayName: "coverageRecords",
-      pluralDisplayName: "coverageRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCoverageRecord,
-    metadata: {
-      apiName: "region",
-      displayName: "region",
-      pluralDisplayName: "region",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "regionId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterMineralActor = defineCreateObjectAction({
   objectType: objMineralActor,
   apiName: "register-mineral-actor",
   displayName: "Register Mineral Actor",
-  description: "Registers a new mineral actor with a DID identifier in the rare-earth registry.",
+  description: "Registers a new mineral actor with a DID identity and assigns it to a rare-earth region.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    displayName: reqStr(),
-    didIdentifier: reqStr(),
+    actorName: reqStr(),
+    actorType: reqStr(),
+    registrationTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeactivateMineralActor = defineCreateObjectAction({
+  objectType: objMineralActor,
+  apiName: "deactivate-mineral-actor",
+  displayName: "Deactivate Mineral Actor",
+  description: "Sets the isActive flag to false, removing the actor from active supply-chain monitoring.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    actorName: reqStr(),
+    actorType: reqStr(),
     registrationTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -338,32 +463,13 @@ export const actionUpdateCoverageMeasurement = defineCreateObjectAction({
   objectType: objCoverageRecord,
   apiName: "update-coverage-measurement",
   displayName: "Update Coverage Measurement",
-  description: "Updates the coverage percentage and timestamp for an existing coverage record.",
+  description: "Records a new coverage measurement value for a region-actor pair with instrument metadata.",
   status: "active",
   parameterConfiguration: {
     coverageId: reqStr(),
-    mineralType: reqStr(),
-    coveragePercentage: reqDbl(),
+    measurementValue: reqDbl(),
     measurementTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyDidRegistryEntry = defineCreateObjectAction({
-  objectType: objDidRegistryEntry,
-  apiName: "verify-did-registry-entry",
-  displayName: "Verify DID Registry Entry",
-  description: "Marks a DID registry entry as verified after independent validation.",
-  status: "active",
-  parameterConfiguration: {
-    registryEntryId: reqStr(),
-    didValue: reqStr(),
-    linkedActorId: reqStr(),
-    verificationStatus: reqStr(),
+    instrumentId: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -376,13 +482,13 @@ export const actionAcknowledgeCoverageAlert = defineCreateObjectAction({
   objectType: objCoverageAlert,
   apiName: "acknowledge-coverage-alert",
   displayName: "Acknowledge Coverage Alert",
-  description: "Acknowledges an active coverage alert and records the acknowledgment timestamp.",
+  description: "Marks a coverage alert as acknowledged by the responsible operator.",
   status: "active",
   parameterConfiguration: {
     alertId: reqStr(),
-    severityLevel: reqStr(),
-    triggerTimestamp: reqTs(),
-    isAcknowledged: reqBool(),
+    alertSeverity: reqStr(),
+    alertTimestamp: reqTs(),
+    thresholdValue: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -391,17 +497,17 @@ export const actionAcknowledgeCoverageAlert = defineCreateObjectAction({
   },
 });
 
-export const actionDeactivateMineralActor = defineCreateObjectAction({
-  objectType: objMineralActor,
-  apiName: "deactivate-mineral-actor",
-  displayName: "Deactivate Mineral Actor",
-  description: "Sets the isActive flag to false for a mineral actor, removing them from active registry listings.",
+export const actionVerifyDidRegistryEntry = defineCreateObjectAction({
+  objectType: objDidRegistryEntry,
+  apiName: "verify-did-registry-entry",
+  displayName: "Verify DID Registry Entry",
+  description: "Runs cryptographic verification on a DID registry entry and updates the isVerified status.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    displayName: reqStr(),
-    didIdentifier: reqStr(),
-    registrationTimestamp: reqTs(),
+    registryEntryId: reqStr(),
+    didValue: reqStr(),
+    verificationMethod: reqStr(),
+    registryTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

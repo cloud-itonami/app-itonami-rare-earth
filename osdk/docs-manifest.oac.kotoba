@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-rare-earth
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.rareearthcoverage.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-rare-earth")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 464)
+    (:md/sha256 "579a9fdcd831a25c118ca1da5fbe2b41b259b1e0c19896540f7ce6870a51af9a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 5939)
+    (:md/sha256 "35a77a953eee318340c614f580f336d307fd390c3adf26c94da58062a9cfe4e0"))
+
+)

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MineralActor } from './MineralActor.js';
+import type { RareEarthRegion } from './RareEarthRegion.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,35 @@ import type {
 
 export namespace DidRegistryEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'didValue'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'linkedActorId'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'regionId'
     | 'registryEntryId'
+    | 'registryTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationStatus';
+    | 'verificationMethod';
 
   export interface Links {
-    readonly actor: $SingleLinkAccessor<MineralActor>;
+    readonly parentRegion: $SingleLinkAccessor<RareEarthRegion>;
+    readonly registeredActor: $SingleLinkAccessor<MineralActor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +86,39 @@ export namespace DidRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'IsVerified'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LinkedActorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly linkedActorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegionId'
+     */
+    readonly regionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegistryEntryId'
      */
     readonly registryEntryId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistryTimestamp'
+     */
+    readonly registryTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +134,9 @@ export namespace DidRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationStatus'
+     *   display name: 'VerificationMethod'
      */
-    readonly verificationStatus: $PropType['string'] | undefined;
+    readonly verificationMethod: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +167,7 @@ export interface DidRegistryEntry extends $ObjectTypeDefinition {
     strictProps: DidRegistryEntry.StrictProps;
     requiredProps: 'registryEntryId';
     apiName: 'DidRegistryEntry';
-    description: 'An entry in the decentralized identifier registry mapping DIDs to mineral actors.';
+    description: 'An entry in the Decentralized Identifier registry used for mineral actor identity verification.';
     displayName: 'DID Registry Entry';
     icon: {
       type: 'blueprint';
@@ -146,18 +176,25 @@ export interface DidRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      actor: $ObjectMetadata.Link<MineralActor, false>;
+      parentRegion: $ObjectMetadata.Link<RareEarthRegion, false>;
+      registeredActor: $ObjectMetadata.Link<MineralActor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'registryEntryId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +234,39 @@ export interface DidRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'IsVerified'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LinkedActorId'
+       *   display name: 'OntologyVerificationState'
        */
-      linkedActorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegionId'
+       */
+      regionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegistryEntryId'
        */
       registryEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistryTimestamp'
+       */
+      registryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +282,9 @@ export interface DidRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationStatus'
+       *   display name: 'VerificationMethod'
        */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      verificationMethod: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DidRegistryEntry';
     status: 'ACTIVE';
